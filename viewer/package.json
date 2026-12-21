@@ -1,0 +1,18 @@
+{
+  "name": "lan-url-review-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LAN URL Review desktop viewer",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.main.json && tsc -p tsconfig.renderer.json",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "shortcut": "npm run build && electron tools/create-shortcut.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "electron": "^45.8.2",
+    "typescript": "^7.1.2"
+  }
+}

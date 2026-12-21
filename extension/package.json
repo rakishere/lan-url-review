@@ -1,0 +1,11 @@
+{
+  "name": "lan-url-review-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MV3 browsing-log extension for Edge and Chrome (LAN URL Review)",
+  "type": "module",
+  "scripts": {
+    "icons": "node tools/make-icons.mjs",
+    "build": "node tools/build.mjs"
+  }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+  <title>URL Review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <label class="field">
+      <span>Machine</span>
+      <div class="row">
+        <select id="machine"></select>
+        <button id="manage" class="ghost" title="Add or remove machines">Machines...</button>
+      </div>
+    </label>
+    <label class="field">
+      <span>User</span>
+      <select id="user"></select>
+    </label>
+    <label class="field">
+      <span>From</span>
+      <input id="from" type="datetime-local" step="1">
+    </label>
+    <label class="field">
+      <span>To</span>
+      <input id="to" type="datetime-local" step="1">
+    </label>
+    <div class="field">
+      <span>&nbsp;</span>
+      <label class="livebox" title="Keep 'To' at now and update the list every 5 seconds">
+        <input id="live" type="checkbox"> <span class="livedot"></span>LIVE
+      </label>
+    </div>
+    <div class="field">
+      <span>&nbsp;</span>
+      <div class="row">
+        <button id="apply" class="primary">Apply</button>
+        <button id="refresh" title="Reload the log now and clear the AI scan colors">&#x21bb; Refresh</button>
+      </div>
+    </div>
+    <div class="field">
+      <span>AI check (local)</span>
+      <div class="row">
+        <button id="aiscan" class="ai" title="Check every URL in the list for content that is not suitable for kids. Runs on this PC; nothing is sent to the internet.">&#x1F6E1; AI scan</button>
+        <select id="aimodel" title="Local Ollama model used for the scan"></select>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="field incognito">
+      <span id="incognito-label">Incognito</span>
+      <div class="row">
+        <select id="scope" title="Where the policy is written">
+          <option value="user">This user</option>
+          <option value="machine">Whole machine</option>
+        </select>
+        <label class="switch" title="Allow or block incognito/InPrivate and guest mode">
+          <input id="incognito" type="checkbox" role="switch">
+          <span class="track"><span class="thumb"></span></span>
+          <span id="incognito-state" class="state">-</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="split">
+    <section class="list">
+      <div id="aialert" class="aialert hidden" role="alert"></div>
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-sort="url" class="col-url">URL</th>
+            <th data-sort="openedAt" class="col-date">Date</th>
+            <th data-sort="openedAt" class="col-time">Opened</th>
+            <th data-sort="closedAt" class="col-time">Closed</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty">Choose a machine and user, then Apply.</div>
+    </section>
+
+    <section class="pane">
+      <div class="notice" role="note">
+        &#9888; Opens the live site now. This is a fresh visit using this viewer's own session, not a replay of what the user saw.
+      </div>
+      <div class="urlbar">
+        <span class="lock" aria-hidden="true">&#128274;</span>
+        <input id="liveurl" readonly placeholder="Select a row to open its page here">
+        <button id="external" class="ghost" disabled title="Open in your default browser">Open externally</button>
+      </div>
+      <div id="livehost" class="livehost">
+        <div id="liveplaceholder" class="placeholder">Embedded browser pane<br>renders the selected URL here</div>
+        <div id="actionguard" class="guard hidden">
+          <p><strong>This looks like an action link</strong> (<span id="actionreason"></span>).</p>
+          <p>Opening it could sign someone out, confirm or cancel something, or use up a one-time link. It was not loaded automatically.</p>
+          <p class="mono" id="actionurl"></p>
+          <button id="loadanyway" class="danger">Load it anyway</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="status" id="status">Ready.</footer>
+
+  <dialog id="machines">
+    <h2>Machines</h2>
+    <ul id="machinelist" class="machinelist"></ul>
+    <form id="addform" method="dialog">
+      <h3>Add a machine</h3>
+      <p class="hint">Use the values the installer printed on the monitored machine.</p>
+      <label>Name <input name="name" required maxlength="80" placeholder="Home-PC"></label>
+      <div class="row">
+        <label class="grow">Host or IP <input name="host" required placeholder="192.168.1.20"></label>
+        <label>Port <input name="port" type="number" required value="47810" min="1" max="65535"></label>
+      </div>
+      <label>API token <input name="token" type="password" required autocomplete="off"></label>
+      <label>Certificate fingerprint (SHA-256) <input name="fingerprint" required class="mono" placeholder="AB:CD:..."></label>
+      <p id="adderror" class="error"></p>
+      <div class="row end">
+        <button type="button" id="closemachines" class="ghost">Close</button>
+        <button type="submit" id="addbtn" class="primary">Verify and add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../dist/renderer/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "lan-url-review-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LAN URL Review agent: native messaging host, encrypted SQLite log store and LAN-only HTTPS API",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/service.js",
+    "dev:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/dev-setup.ps1",
+    "dev": "node src/service.js --config .devdata/agent.json",
+    "smoke": "node tools/smoke.mjs"
+  }
+}

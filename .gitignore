@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+bin/
+obj/
+.devdata/
+*.log
+# Extension signing key: keeps the dev extension ID stable. Never commit or upload it.
+extension/tools/key.pem
+extension/manifest.dev.json
+*.zip
+*.pfx
+registry-service/publish/
+viewer/static/app-*.ico
