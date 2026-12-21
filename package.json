@@ -2,6 +2,7 @@
   "name": "lan-url-review",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Convenience scripts. Each part keeps its own package.json.",
   "scripts": {
     "build:extension": "npm --prefix extension run build",

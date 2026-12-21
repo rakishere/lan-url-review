@@ -189,3 +189,7 @@ On the monitored PC, from an elevated PowerShell:
 ```
 
 Then restart Edge/Chrome. In the viewer, remove the machine under **Machines...**. To undo the dev setup, delete `HKCU\SOFTWARE\Google\Chrome\NativeMessagingHosts\com.lanurlreview.host`, the same key under `HKCU\SOFTWARE\Microsoft\Edge\NativeMessagingHosts`, and `agent\.devdata`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
